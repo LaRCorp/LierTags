@@ -9,7 +9,11 @@ use std::path::Path;
 
 use crate::models::LrcLibLyrics;
 
-const USER_AGENT: &str = "LierTags/1.1.0 (https://github.com/LaRCorp/LierTags)";
+const USER_AGENT: &str = concat!(
+    "LierTags/",
+    env!("CARGO_PKG_VERSION"),
+    " (https://github.com/LaRCorp/LierTags)"
+);
 
 /// Search lyrics from LRCLIB open API
 pub async fn find_lyrics(

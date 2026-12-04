@@ -67,7 +67,21 @@ export interface MusicBrainzRecording {
   artist?: string;
   album?: string;
   release_id?: string;
+  release_group_id?: string;
   year?: number;
+  track_number?: number;
+  cover_url?: string;
+}
+
+export interface CoverArtCandidate {
+  id: string;
+  title: string;
+  artist?: string;
+  album?: string;
+  source: string;
+  thumbnail_url: string;
+  full_url: string;
+  resolution?: string;
 }
 
 export interface LrcLibLyrics {

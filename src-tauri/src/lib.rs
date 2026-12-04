@@ -62,6 +62,8 @@ pub fn run() {
             read_track_artwork,
             save_tags,
             search_musicbrainz,
+            search_cover_art,
+            fetch_musicbrainz_cover,
             fetch_cover_image,
             get_server_status,
             find_lyrics,

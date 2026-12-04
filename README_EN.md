@@ -1,12 +1,12 @@
 <div align="center">
   <img src="src-tauri/icons/logo.png" width="96" height="96" alt="LierTags Logo" />
-  <h1>🎵🏷️ LierTags v1.1 — Fast Audio Tag & Cover Editor</h1>
+  <h1>🎵🏷️ LierTags v1.2 — Fast Audio Tag & Cover Editor</h1>
   <p><strong>Local high-performance audio metadata, artwork, and lyrics editor built with Rust and Tauri 2</strong></p>
 
   <p>
     <a href="README.md"><img src="https://img.shields.io/badge/Язык-Русский-8B0000?style=flat-square" alt="Русский" /></a>
     <a href="README_EN.md"><img src="https://img.shields.io/badge/Language-English-39C5BB?style=flat-square" alt="English" /></a>
-    <a href="https://github.com/LaRCorp/LierTags/releases"><img src="https://img.shields.io/badge/release-v1.1-6366f1?style=flat-square" alt="Release v1.1" /></a>
+    <a href="https://github.com/LaRCorp/LierTags/releases"><img src="https://img.shields.io/badge/release-v1.2-6366f1?style=flat-square" alt="Release v1.2" /></a>
     <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-0ea5e9?style=flat-square" alt="Windows | Linux" />
     <img src="https://img.shields.io/badge/Tauri%202-React%2019%20%7C%20Rust-8b5cf6?style=flat-square" alt="Tauri 2 + React 19 + Rust" />
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-10b981?style=flat-square" alt="GPLv3 License" /></a>
@@ -23,10 +23,10 @@
 ## Key Features
 
 - **Wide Format Support:** MP3 (ID3v1/v2), FLAC (Vorbis Comments), M4A / AAC / ALAC (MP4 Atoms), OGG Vorbis, Opus, WAV / AIFF, and APE.
-- **Cover Art & Lyrics:** Embedded JPEG/PNG/WebP artwork preview, drag-and-drop & clipboard (`Ctrl+V`) cover replacement, Cover Art Archive downloads, and synchronized `.lrc` lyrics lookup via LRCLIB.
+- **Cover Art, Mini-Player & LRC Sync Studio:** Embedded JPEG/PNG/WebP artwork preview, drag-and-drop & clipboard (`Ctrl+V`) cover replacement, interactive online cover art search (**Cover Art Archive**, **iTunes**, **Deezer**), synchronized `.lrc` lookup via LRCLIB, and a built-in mini-player with tap-to-sync (`Space`) LRC timing editor + karaoke preview.
 - **Virtualized UI & SQLite WAL Cache:** Smooth scrolling across 10,000+ tracks (`@tanstack/react-virtual`) backed by parallel `rayon` scanning and persistent SQLite indexing.
 - **File Organizer & Duplicate Finder:** Pattern-based folder organization (`{artist}/{album}/{track:02} - {title}.{ext}`) and exact/metadata duplicate cleanup.
-- **LIER Ecosystem Integration (v1.1):**
+- **LIER Ecosystem Integration:**
   - **Send to Phone / PC via LierSync (`:8768`):** Push checked tracks, the active track, or an entire music folder straight to paired devices over P2P.
   - **OST Tagging from Lierkour (`:8765`):** Pull movie, series, anime, or game titles, years, genres, and posters directly into soundtrack album tags.
   - **1-Click Browser Import (`LierEX-Q` on `:8766`):** Receive track metadata and artwork directly from MusicBrainz, Discogs, Last.fm, Bandcamp, and Yandex Music.

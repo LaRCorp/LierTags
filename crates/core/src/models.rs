@@ -88,7 +88,23 @@ pub struct MusicBrainzRecording {
     pub artist: Option<String>,
     pub album: Option<String>,
     pub release_id: Option<String>,
+    pub release_group_id: Option<String>,
     pub year: Option<u32>,
+    pub track_number: Option<u32>,
+    pub cover_url: Option<String>,
+}
+
+/// Cover art search candidate from Cover Art Archive, iTunes, or Deezer
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CoverArtCandidate {
+    pub id: String,
+    pub title: String,
+    pub artist: Option<String>,
+    pub album: Option<String>,
+    pub source: String,
+    pub thumbnail_url: String,
+    pub full_url: String,
+    pub resolution: Option<String>,
 }
 
 /// LRCLIB response model

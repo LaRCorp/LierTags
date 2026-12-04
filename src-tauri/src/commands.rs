@@ -1,5 +1,5 @@
 use liertags_core::api;
-use liertags_core::models::{MusicBrainzRecording, SaveTrackPayload, Track};
+use liertags_core::models::{CoverArtCandidate, MusicBrainzRecording, SaveTrackPayload, Track};
 use liertags_core::tags;
 use serde::Serialize;
 use std::path::{Path, PathBuf};
@@ -103,12 +103,51 @@ pub async fn save_tags(payload: SaveTrackPayload) -> Result<Track, String> {
 
 #[tauri::command]
 pub async fn search_musicbrainz(query: String) -> Result<Vec<MusicBrainzRecording>, String> {
-    api::search_musicbrainz(&query, 10).map_err(|e| e.to_string())
+    tokio::task::spawn_blocking(move || api::search_musicbrainz(&query, 10))
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+pub async fn search_cover_art(
+    query: String,
+    artist: Option<String>,
+    title: Option<String>,
+    album: Option<String>,
+) -> Result<Vec<CoverArtCandidate>, String> {
+    tokio::task::spawn_blocking(move || {
+        api::search_cover_art(
+            &query,
+            artist.as_deref(),
+            title.as_deref(),
+            album.as_deref(),
+        )
+    })
+    .await
+    .map_err(|e| e.to_string())?
+    .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+pub async fn fetch_musicbrainz_cover(
+    release_id: Option<String>,
+    release_group_id: Option<String>,
+) -> Result<Option<String>, String> {
+    tokio::task::spawn_blocking(move || {
+        api::fetch_musicbrainz_cover_data_uri(release_id.as_deref(), release_group_id.as_deref())
+    })
+    .await
+    .map_err(|e| e.to_string())?
+    .map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 pub async fn fetch_cover_image(url: String) -> Result<String, String> {
-    api::fetch_artwork_as_data_uri(&url).map_err(|e| e.to_string())
+    tokio::task::spawn_blocking(move || api::fetch_artwork_as_data_uri(&url))
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(|e| e.to_string())
 }
 
 #[tauri::command]

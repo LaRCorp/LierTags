@@ -9,6 +9,8 @@ import { EditPanel } from './components/EditPanel';
 import { ImportModal } from './components/ImportModal';
 import { OrganizerTab } from './components/OrganizerTab';
 import { DuplicatesTab } from './components/DuplicatesTab';
+import { MiniPlayer } from './components/MiniPlayer';
+import { useAudioPlayer } from './hooks/useAudioPlayer';
 import {
   FolderOpen,
   FileAudio,
@@ -43,9 +45,14 @@ export const App: React.FC = () => {
   const [ecosystemApps, setEcosystemApps] = useState<EcosystemAppStatus[]>([]);
   const [ecosystemBanner, setEcosystemBanner] = useState<string | null>(null);
   const [isSendingToSync, setIsSendingToSync] = useState<boolean>(false);
+  const [lrcSyncSignal, setLrcSyncSignal] = useState<number>(0);
 
   // Active track derived from selected ID
   const activeTrack = tracks.find((t) => t.id === selectedTrackId) || null;
+  const audioPlayer = useAudioPlayer(
+    activeTrack?.file_path || null,
+    activeTrack?.properties.duration_seconds || 0
+  );
 
   // 1. Auto-load last opened folder from fast SQLite cache on startup
   useEffect(() => {
@@ -305,6 +312,7 @@ export const App: React.FC = () => {
   const handleSaveTrack = async (payload: SaveTrackPayload) => {
     setIsSaving(true);
     try {
+      audioPlayer.stopAndUnload();
       const updated = await invoke<Track>('save_tags', { payload });
       setTracks((prev) => prev.map((t) => (t.id === updated.id ? { ...updated, dirty: false } : t)));
     } catch (err) {
@@ -317,12 +325,7 @@ export const App: React.FC = () => {
 
   // Search MusicBrainz
   const handleSearchMusicBrainz = async (query: string): Promise<MusicBrainzRecording[]> => {
-    try {
-      return await invoke<MusicBrainzRecording[]>('search_musicbrainz', { query });
-    } catch (err) {
-      console.error('MusicBrainz error:', err);
-      return [];
-    }
+    return await invoke<MusicBrainzRecording[]>('search_musicbrainz', { query });
   };
 
   // Apply LierEX-Q import payload
@@ -481,7 +484,7 @@ export const App: React.FC = () => {
             <span>LierTags</span>
           </div>
           <span className="text-[11px] px-2 py-0.5 rounded bg-[#252733] text-[#39C5BB] font-mono border border-[#39C5BB]/20">
-            v1.1
+            v1.2
           </span>
           <div className="h-4 w-px bg-[#323544] mx-1" />
 
@@ -649,6 +652,8 @@ export const App: React.FC = () => {
             />
             <EditPanel
               track={activeTrack}
+              player={audioPlayer}
+              openLrcSyncSignal={lrcSyncSignal}
               onSave={handleSaveTrack}
               onSearchMusicBrainz={handleSearchMusicBrainz}
               onReload={handleReloadActiveTrack}
@@ -681,6 +686,15 @@ export const App: React.FC = () => {
         )}
       </main>
 
+      {/* Built-in Mini Player */}
+      {activeTab === 'library' && (
+        <MiniPlayer
+          track={activeTrack}
+          player={audioPlayer}
+          onOpenLrcSync={() => setLrcSyncSignal((n) => n + 1)}
+        />
+      )}
+
       {/* Import Modal from LierEX-Q */}
       <ImportModal
         payload={importModalPayload}
@@ -696,7 +710,7 @@ export const App: React.FC = () => {
             <div className="px-4 py-3 bg-[#1f2027] border-b border-[#2e313e] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Globe className="w-4 h-4 text-[#39C5BB]" />
-                <span className="font-semibold text-sm text-white">Экосистема LIER · LierTags v1.1</span>
+                <span className="font-semibold text-sm text-white">Экосистема LIER · LierTags v1.2</span>
               </div>
               <button
                 onClick={() => setShowEcosystemModal(false)}
